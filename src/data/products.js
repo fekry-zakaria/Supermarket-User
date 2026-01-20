@@ -1,0 +1,236 @@
+export const CATEGORIES = {
+  MOBILE_PHONES: 'mobile-phones',
+  GROCERY: 'grocery',
+  COSMETICS: 'cosmetics',
+  HOME_APPLIANCES: 'home-appliances',
+  KITCHENWARE: 'kitchenware',
+};
+
+export const CATEGORY_NAMES = {
+  [CATEGORIES.MOBILE_PHONES]: 'الهواتف المحمولة',
+  [CATEGORIES.GROCERY]: 'المواد الغذائية',
+  [CATEGORIES.COSMETICS]: 'المكياج',
+  [CATEGORIES.HOME_APPLIANCES]: 'الأجهزة المنزلية',
+  [CATEGORIES.KITCHENWARE]: 'الأدوات المنزلية',
+};
+
+export const CATEGORY_IMAGES = {
+  [CATEGORIES.MOBILE_PHONES]: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600',
+  [CATEGORIES.GROCERY]: 'https://imgs.search.brave.com/Jrh3m-8kvWq1v5KJCt472uk4jHWejR-pZKXOAia8v54/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbHVz/LnVuc3BsYXNoLmNv/bS9wcmVtaXVtX3Zl/Y3Rvci0xNzQ5NTY2/OTMzODE2LTQ1MDJi/YjAxYzdkNj9mbT1q/cGcmcT02MCZ3PTMw/MDAmaXhsaWI9cmIt/NC4xLjA',
+  [CATEGORIES.COSMETICS]: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600',
+  [CATEGORIES.HOME_APPLIANCES]: 'https://images.unsplash.com/photo-1626806787461-7c801a5d95c2?w=600',
+  [CATEGORIES.KITCHENWARE]: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600',
+};
+
+export const products = [
+  // Mobile Phones
+  {
+    id: 1,
+    name: 'iPhone 15 Pro',
+    price: 999,
+    category: CATEGORIES.MOBILE_PHONES,
+    image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400',
+    inStock: true,
+  },
+  {
+    id: 2,
+    name: 'Samsung Galaxy S24',
+    price: 899,
+    category: CATEGORIES.MOBILE_PHONES,
+    image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400',
+    inStock: true,
+  },
+  {
+    id: 3,
+    name: 'Google Pixel 8',
+    price: 699,
+    category: CATEGORIES.MOBILE_PHONES,
+    image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400',
+    inStock: false,
+  },
+  {
+    id: 4,
+    name: 'OnePlus 12',
+    price: 799,
+    category: CATEGORIES.MOBILE_PHONES,
+    image: 'https://images.unsplash.com/photo-1601972602237-8c79241e468b?w=400',
+    inStock: true,
+  },
+  {
+    id: 5,
+    name: 'Xiaomi 14',
+    price: 649,
+    category: CATEGORIES.MOBILE_PHONES,
+    image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400',
+    inStock: true,
+  },
+
+  // Grocery / Legumes
+  {
+    id: 6,
+    name: 'Red Lentils',
+    price: 3.99,
+    category: CATEGORIES.GROCERY,
+    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400',
+    inStock: true,
+  },
+  {
+    id: 7,
+    name: 'Chickpeas',
+    price: 4.50,
+    category: CATEGORIES.GROCERY,
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400',
+    inStock: true,
+  },
+  {
+    id: 8,
+    name: 'Black Beans',
+    price: 3.75,
+    category: CATEGORIES.GROCERY,
+    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400',
+    inStock: false,
+  },
+  {
+    id: 9,
+    name: 'White Rice',
+    price: 5.99,
+    category: CATEGORIES.GROCERY,
+    image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400',
+    inStock: true,
+  },
+  {
+    id: 10,
+    name: 'Quinoa',
+    price: 7.50,
+    category: CATEGORIES.GROCERY,
+    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400',
+    inStock: true,
+  },
+
+  // Cosmetics
+  {
+    id: 11,
+    name: 'Lipstick Set',
+    price: 24.99,
+    category: CATEGORIES.COSMETICS,
+    image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400',
+    inStock: true,
+  },
+  {
+    id: 12,
+    name: 'Face Moisturizer',
+    price: 19.99,
+    category: CATEGORIES.COSMETICS,
+    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400',
+    inStock: true,
+  },
+  {
+    id: 13,
+    name: 'Mascara',
+    price: 12.99,
+    category: CATEGORIES.COSMETICS,
+    image: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400',
+    inStock: false,
+  },
+  {
+    id: 14,
+    name: 'Foundation',
+    price: 29.99,
+    category: CATEGORIES.COSMETICS,
+    image: 'https://images.unsplash.com/photo-1522338246572-5a97f0a16a97?w=400',
+    inStock: true,
+  },
+  {
+    id: 15,
+    name: 'Eye Shadow Palette',
+    price: 34.99,
+    category: CATEGORIES.COSMETICS,
+    image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400',
+    inStock: true,
+  },
+
+  // Home Appliances
+  {
+    id: 16,
+    name: 'Washing Machine',
+    price: 599,
+    category: CATEGORIES.HOME_APPLIANCES,
+    image: 'https://images.unsplash.com/photo-1626806787461-7c801a5d95c2?w=400',
+    inStock: true,
+  },
+  {
+    id: 17,
+    name: 'Refrigerator',
+    price: 899,
+    category: CATEGORIES.HOME_APPLIANCES,
+    image: 'https://images.unsplash.com/photo-1571175443880-49e1d50640b6?w=400',
+    inStock: true,
+  },
+  {
+    id: 18,
+    name: 'Air Conditioner',
+    price: 499,
+    category: CATEGORIES.HOME_APPLIANCES,
+    image: 'https://images.unsplash.com/photo-1631542775152-8e331d9c1e0a?w=400',
+    inStock: false,
+  },
+  {
+    id: 19,
+    name: 'Vacuum Cleaner',
+    price: 199,
+    category: CATEGORIES.HOME_APPLIANCES,
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400',
+    inStock: true,
+  },
+  {
+    id: 20,
+    name: 'Microwave Oven',
+    price: 149,
+    category: CATEGORIES.HOME_APPLIANCES,
+    image: 'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400',
+    inStock: true,
+  },
+
+  // Kitchenware
+  {
+    id: 21,
+    name: 'Non-Stick Pan Set',
+    price: 79.99,
+    category: CATEGORIES.KITCHENWARE,
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400',
+    inStock: true,
+  },
+  {
+    id: 22,
+    name: 'Knife Set',
+    price: 89.99,
+    category: CATEGORIES.KITCHENWARE,
+    image: 'https://images.unsplash.com/photo-1594736797933-d0cbc0c0d0e0?w=400',
+    inStock: true,
+  },
+  {
+    id: 23,
+    name: 'Cutting Board',
+    price: 24.99,
+    category: CATEGORIES.KITCHENWARE,
+    image: 'https://images.unsplash.com/photo-1604917019088-93bca5b50501?w=400',
+    inStock: false,
+  },
+  {
+    id: 24,
+    name: 'Coffee Maker',
+    price: 129.99,
+    category: CATEGORIES.KITCHENWARE,
+    image: 'https://images.unsplash.com/photo-1517668808823-f8c0e0e0e0e0?w=400',
+    inStock: true,
+  },
+  {
+    id: 25,
+    name: 'Blender',
+    price: 69.99,
+    category: CATEGORIES.KITCHENWARE,
+    image: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400',
+    inStock: true,
+  },
+];
+
