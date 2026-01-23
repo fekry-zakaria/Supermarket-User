@@ -13,10 +13,15 @@
     "@tailwindcss/vite": "^4.1.18",
     "axios": "^1.13.2",
     "firebase": "^12.8.0",
+    "framer-motion": "^12.28.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.69.0",
+    "react-icons": "^5.5.0",
     "react-router-dom": "^7.11.0",
+    "react-slick": "^0.31.0",
+    "slick-carousel": "^1.8.1",
+    "sweetalert2": "^11.26.17",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {

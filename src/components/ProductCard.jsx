@@ -4,6 +4,7 @@ import { db } from "../firebase/firebase";
 import { useState } from "react";
 import { onSnapshot } from "firebase/firestore";
 import { useEffect } from "react";
+import Swal from "sweetalert2";
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
 const [loading, setLoading] = useState(false);
@@ -42,7 +43,11 @@ const handleAddToCart = async () => {
     addToCart(product);
 
   } catch (error) {
-    alert("المنتج خلص 😢");
+    Swal.fire({
+      icon: "error",
+      title: "المنتج خلص 😢",
+      confirmButtonColor: "#fbbf24",
+    });
     console.log(error.message);
   } finally {
     setLoading(false);
@@ -72,7 +77,7 @@ useEffect(() => {
         {!inStock && (
           <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
             <span className="text-white font-semibold text-lg">
-              Out of Stock
+              غير متاح
             </span>
           </div>
         )}
@@ -83,8 +88,8 @@ useEffect(() => {
           {product.name}
         </h3>
 
-        <p className="text-2xl font-bold text-blue-600 mb-1">
-           {product.price.toLocaleString('en-EG', { minimumFractionDigits: 0 })} ج.م
+        <p className="text-2xl font-bold text-gray-600 mb-1">
+           {product.price.toLocaleString('ar-EG', { minimumFractionDigits: 0 })} ج.م
 
         </p>
 
@@ -98,22 +103,22 @@ useEffect(() => {
               inStock ? "text-green-600" : "text-red-600"
             }`}
           >
-            {inStock ? "In Stock" : "Out of Stock"}
+            {inStock ? "متوفر" : "غير متاح"}
           </span>
 <button
   onClick={handleAddToCart}
   disabled={!inStock || loading}
   className={`px-4 py-2 rounded-md ${
     inStock && !loading
-      ? "bg-blue-600 hover:bg-blue-700 text-white"
+      ? "bg-orange-500 hover:bg-orange-600 text-white"
       : "bg-gray-300 text-gray-500 cursor-not-allowed"
   }`}
 >
   {loading ?<div className="flex flex-row gap-2">
-  <div className="w-4 h-4 rounded-full bg-blue-700 animate-bounce"></div>
-  <div className="w-4 h-4 rounded-full bg-blue-700 animate-bounce [animation-delay:-.3s]"></div>
-  <div className="w-4 h-4 rounded-full bg-blue-700 animate-bounce [animation-delay:-.5s]"></div>
-</div>: "Add to Cart"}
+  <div className="w-4 h-4 rounded-full bg-orange-500 animate-bounce"></div>
+  <div className="w-4 h-4 rounded-full bg-orange-500 animate-bounce [animation-delay:-.3s]"></div>
+  <div className="w-4 h-4 rounded-full bg-orange-500 animate-bounce [animation-delay:-.5s]"></div>
+</div>: "إضافة للسلة"}
 </button>
 
         </div>

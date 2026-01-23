@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useNavigate } from 'react-router-dom';
-
+import Swal from "sweetalert2";
 const CheckoutForm = () => {
   const { cartItems, getTotalPrice, clearCart } = useCart();
   const navigate = useNavigate();
@@ -55,23 +55,29 @@ ${cartItems.map(item => `- ${item.name} x${item.quantity}`).join("\n")}
     }
 
     if (cartItems.length === 0) {
-      alert("لا يوجد منتجات في الكارت");
+      Swal.fire({
+        icon: "error",
+        title: "لا يوجد منتجات في الكارت",
+        confirmButtonColor: "#fbbf24",
+      });
       return;
     }
+// 1️⃣ إرسال الطلب على واتس
+sendOrderToWhatsApp();
 
-    // 1️⃣ إرسال الطلب على واتس
-    sendOrderToWhatsApp();
+// 2️⃣ امسح تايمر الحجز
+localStorage.removeItem("reservedAt");
 
-    // 2️⃣ تفريغ الكارت
-    clearCart();
+// 3️⃣ تفريغ الكارت
+clearCart();
 
-    // 3️⃣ الذهاب للصفحة الرئيسية
-    navigate("/");
+// 4️⃣ الذهاب للصفحة الرئيسية
+navigate("/");
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Checkout</h2>
+    <div className="bg-white rounded-lg shadow-md p-6 max-w-3xl mx-auto mt-6 lg:mt-15">
+      <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">الدفع</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -81,7 +87,7 @@ ${cartItems.map(item => `- ${item.name} x${item.quantity}`).join("\n")}
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 ${
               errors.name ? "border-red-500" : "border-gray-300"
             }`}
             placeholder="ادخل الاسم"
@@ -96,7 +102,7 @@ ${cartItems.map(item => `- ${item.name} x${item.quantity}`).join("\n")}
             name="phone"
             value={formData.phone}
             onChange={handleChange}
-            className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 ${
               errors.phone ? "border-red-500" : "border-gray-300"
             }`}
             placeholder="ادخل رقم الهاتف"
@@ -111,7 +117,7 @@ ${cartItems.map(item => `- ${item.name} x${item.quantity}`).join("\n")}
             value={formData.address}
             onChange={handleChange}
             rows={4}
-            className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 ${
               errors.address ? "border-red-500" : "border-gray-300"
             }`}
             placeholder="ادخل العنوان"
@@ -122,16 +128,18 @@ ${cartItems.map(item => `- ${item.name} x${item.quantity}`).join("\n")}
         <div className="pt-4 border-t border-gray-200">
           <div className="flex justify-between items-center mb-4">
             <span className="text-lg font-semibold text-gray-900">السعر الكلي:</span>
-            <span className="text-xl font-bold text-blue-600">
-              ${getTotalPrice().toFixed(2)}
+            <span className="text-xl font-bold text-gray-700">
+              {getTotalPrice().toLocaleString("ar-EG", { minimumFractionDigits: 0 })} ج.م
             </span>
           </div>
 
           <button
             type="submit"
-            className="w-full px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
+            className="w-full px-6 py-3 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors font-medium"
           >
-            Place Order
+
+                إتمام الطلب
+
           </button>
         </div>
       </form>

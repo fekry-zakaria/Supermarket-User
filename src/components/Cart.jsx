@@ -1,107 +1,167 @@
-import { useCart } from '../context/CartContext';
-import { Link } from 'react-router-dom';
+import { useState } from "react";
+import { useCart } from "../context/CartContext";
+import { Link } from "react-router-dom";
+import { FaTrashAlt } from "react-icons/fa";
+
+/* Spinner صغير */
+const Spinner = () => (
+  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+);
 
 const Cart = () => {
   const { cartItems, removeFromCart, updateQuantity, getTotalPrice } = useCart();
+   
+  const [loadingItemId, setLoadingItemId] = useState(null);
+  const [loadingType, setLoadingType] = useState(null);
 
+  /* تعديل الكمية */
+  const handleQuantity = async (id, newQty, type) => {
+    setLoadingItemId(id);
+    setLoadingType(type);
+    await updateQuantity(id, newQty);
+    setLoadingItemId(null);
+    setLoadingType(null);
+  };
+
+  /* حذف المنتج */
+  const handleDelete = async (id) => {
+    setLoadingItemId(id);
+    setLoadingType("delete");
+    await removeFromCart(id);
+    setLoadingItemId(null);
+    setLoadingType(null);
+  };
+
+  /* السلة فاضية */
   if (cartItems.length === 0) {
     return (
-      <div className="bg-white rounded-lg shadow-md p-8 text-center">
-        <p className="text-gray-600 text-lg mb-4">Your cart is empty</p>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center bg-white rounded-xl shadow-md p-10 mt-15">
+        <p className="text-gray-600 text-xl mb-6">🛒 سلة المشتريات فارغة</p>
         <Link
           to="/"
-          className="inline-block px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+          className="px-8 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition"
         >
-          Continue Shopping
+          تصفح المنتجات
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6   ">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Shopping Cart</h2>
-      <div className="space-y-4">
+    <div className="max-w-6xl mx-auto p-4 md:p-8 min-h-screen">
+      <h2 className="text-3xl font-bold text-gray-900 mb-8">
+        سلة المشتريات
+      </h2>
+
+      {/* المنتجات */}
+      <div className="space-y-6">
         {cartItems.map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-4 p-4 border-b border-gray-200"
+            className="bg-white rounded-xl shadow-sm p-4 md:p-6
+                       flex flex-col md:flex-row md:items-center gap-6"
           >
+            {/* الصورة */}
             <img
               src={item.image}
               alt={item.name}
-              className="w-20 h-20 object-cover rounded-md"
+              className="w-full md:w-28 h-40 md:h-28 object-cover rounded-lg"
             />
+
+            {/* الاسم والسعر */}
             <div className="flex-1">
-              <h3 className="font-semibold text-gray-900">{item.name}</h3>
-              <p className="text-blue-600 font-medium">${item.price.toFixed(2)}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                className="w-8 h-8 rounded-md bg-gray-200 hover:bg-gray-300 flex items-center justify-center font-semibold"
-              >
-                -
-              </button>
-              <span className="w-12 text-center font-medium">{item.quantity}</span>
-              <button
-                onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                className="w-8 h-8 rounded-md bg-gray-200 hover:bg-gray-300 flex items-center justify-center font-semibold"
-              >
-                +
-              </button>
-            </div>
-            <div className="text-right">
-              <p className="font-bold text-gray-900">
-                ${(item.price * item.quantity).toFixed(2)}
+              <h3 className="text-lg font-semibold text-gray-900">
+                {item.name}
+              </h3>
+              <p className="text-gray-500 mt-1">
+                السعر: {item.price.toLocaleString("ar-EG")} ج.م
               </p>
-              {/* <button
-                onClick={() => removeFromCart(item.id)}
-                className="text-red-600 hover:text-red-700 text-sm mt-1"
+            </div>
+
+            {/* التحكم في الكمية */}
+            <div className="flex items-center justify-between md:justify-center gap-4">
+              <div className="flex items-center border rounded-lg overflow-hidden">
+                <button
+                  disabled={loadingItemId === item.id}
+                  onClick={() =>
+                    handleQuantity(item.id, item.quantity - 1, "dec")
+                  }
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 disabled:opacity-50"
+                >
+                  {loadingItemId === item.id &&
+                  loadingType === "dec" ? (
+                    <Spinner />
+                  ) : (
+                    "−"
+                  )}
+                </button>
+
+                <span className="px-4 py-2 font-semibold">
+                  {item.quantity}
+                </span>
+
+                <button
+                  disabled={loadingItemId === item.id}
+                  onClick={() =>
+                    handleQuantity(item.id, item.quantity + 1, "inc")
+                  }
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 disabled:opacity-50"
+                >
+                  {loadingItemId === item.id &&
+                  loadingType === "inc" ? (
+                    <Spinner />
+                  ) : (
+                    "+"
+                  )}
+                </button>
+              </div>
+
+              {/* حذف */}
+              <button
+                disabled={loadingItemId === item.id}
+                onClick={() => handleDelete(item.id)}
+                className="w-10 h-10 flex items-center justify-center
+                           rounded-lg bg-orange-500 text-white
+                           hover:bg-orange-600 disabled:opacity-50 transition"
               >
-                Remove
-              </button> */}
+                {loadingItemId === item.id &&
+                loadingType === "delete" ? (
+                  <Spinner />
+                ) : (
+                  <FaTrashAlt />
+                )}
+              </button>
+            </div>
 
-             
-<button
-onClick={() => removeFromCart(item.id)}
-  className="flex justify-center items-center gap-2 w-14 h-10 cursor-pointer rounded-md shadow-2xl text-white font-semibold bg-gradient-to-r from-[#fb7185] via-[#e11d48] to-[#be123c] hover:shadow-xl hover:shadow-red-500 hover:scale-105 duration-300 hover:from-[#be123c] hover:to-[#fb7185]"
->
-  <svg viewBox="0 0 15 15" className="w-5 fill-white">
-    <svg
-      class="w-6 h-6"
-      stroke="currentColor"
-      stroke-width="1.5"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
-        stroke-linejoin="round"
-        stroke-linecap="round"
-      ></path>
-    </svg>
-    Button
-  </svg>
-</button>
-
+            {/* إجمالي المنتج */}
+            <div className="text-right md:text-center">
+              <p className="text-sm text-gray-500">الإجمالي</p>
+              <p className="text-lg font-bold text-gray-900">
+                {(item.price * item.quantity).toLocaleString("ar-EG")} ج.م
+              </p>
             </div>
           </div>
         ))}
       </div>
-      <div className="mt-6 pt-6 border-t border-gray-200">
-        <div className="flex justify-between items-center mb-4">
-          <span className="text-xl font-semibold text-gray-900">Total:</span>
-          <span className="text-2xl font-bold text-blue-600">
-            ${getTotalPrice().toFixed(2)}
+
+      {/* الإجمالي النهائي */}
+      <div className="mt-10 bg-white rounded-xl shadow-md p-6">
+        <div className="flex justify-between items-center mb-6">
+          <span className="text-xl font-semibold text-gray-700">
+            الإجمالي الكلي
+          </span>
+          <span className="text-2xl font-bold text-gray-800">
+            {getTotalPrice().toLocaleString("ar-EG")} ج.م
           </span>
         </div>
+
         <Link
           to="/checkout"
-          className="block w-full text-center px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
+          className="block w-full text-center py-4
+                     bg-orange-500 text-white rounded-lg
+                     hover:bg-orange-600 transition font-semibold text-lg"
         >
-          Proceed to Checkout
+          إتمام الشراء
         </Link>
       </div>
     </div>
@@ -109,4 +169,3 @@ onClick={() => removeFromCart(item.id)}
 };
 
 export default Cart;
-

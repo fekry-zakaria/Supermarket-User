@@ -1,33 +1,76 @@
-import { Link, Outlet } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { Link, Outlet } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { FaShoppingCart } from "react-icons/fa";
+import { useState, useEffect } from "react";
+import ScrollToTop from "./ScrollToTop";
 
 const Layout = () => {
   const { getCartItemsCount } = useCart();
+  const count = getCartItemsCount();
 
-  return (
-<div className="bg-gradient-to-b from-red-100 to-blue-100 ">
+  const [scrolled, setScrolled] = useState(false);
 
-      <nav className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  // Detect scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) setScrolled(true);
+      else setScrolled(false);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (  
+    <>
+    <ScrollToTop /> 
+    <div className="min-h-screen bg-linear-to-b from-red-50 to-blue-50">
+      {/* Navbar */}
+      <nav
+        className={`sticky top-0 z-50 transition-all duration-300
+                    ${scrolled ? "bg-white/90 shadow-lg backdrop-blur-md" : "bg-white/10 backdrop-blur-lg"}`}
+      >
+        <div className="max-w-7xl mx-auto px-4">
           <div className="flex justify-between items-center h-16">
-            <Link to="/" className="text-2xl font-bold text-blue-600">
-             مؤسسة البيان
+            
+            {/* Logo */}
+            <Link to="/" className="flex items-center">
+              <img
+                src="/src/assets/images/logo.png"       
+                alt="مؤسسة البيان"
+                className="h-13 w-auto rounded-2xl" 
+              />
             </Link>
-            <div className="flex items-center gap-6">
+
+            {/* Links */}
+            <div className="flex items-center gap-8">
               <Link
                 to="/"
-                className="text-gray-700 hover:text-blue-600 transition-colors"
+                className="text-gray-700 font-medium hover:text-blue-600 transition"
               >
-             الرئيسية
+                الرئيسية
               </Link>
               <Link
-                to="/cart"
-                className="relative text-gray-700 hover:text-blue-600 transition-colors"
+                to="/offers"
+                className="text-gray-700 font-medium hover:text-blue-600 transition"
               >
-               السلة
-                {getCartItemsCount() > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                    {getCartItemsCount()}
+                العروض
+              </Link>
+
+              {/* Cart Icon */}
+              <Link to="/cart" className="relative group">
+                <FaShoppingCart
+                  className="text-2xl text-gray-700 group-hover:text-orange-700 transition"
+                />
+
+                {count > 0 && (
+                  <span
+                    className="absolute -top-2 -right-3
+                               min-w-[20px] h-5 px-1
+                               bg-orange-500 text-white text-xs
+                               rounded-full flex items-center justify-center
+                               font-bold shadow-md"
+                  >
+                    {count}
                   </span>
                 )}
               </Link>
@@ -35,12 +78,15 @@ const Layout = () => {
           </div>
         </div>
       </nav>
-      <main >
+
+
+      {/* Content */}
+      <main>
         <Outlet />
       </main>
-      </div>
+    </div>
+    </>
   );
 };
 
 export default Layout;
-
