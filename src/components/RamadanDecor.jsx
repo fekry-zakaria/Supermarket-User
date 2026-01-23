@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { useMemo } from "react";
 import starIcon from "../assets/images/star.png"
+import ramdan1 from "../assets/images/ramdan1.png"
+import ramdan2 from "../assets/images/ramdan2.png"
 const lanterns = [
-  "/src/assets/images/ramdan1.png",
-  "/src/assets/images/ramdan2.png",
-  "/src/assets/images/ramdan1.png",
+  ramdan1,
+  ramdan2,
+  ramdan1,
 ];
 
 const RamadanDecor = () => {
