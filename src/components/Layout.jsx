@@ -3,7 +3,7 @@ import { useCart } from "../context/CartContext";
 import { FaShoppingCart } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import ScrollToTop from "./ScrollToTop";
-
+import logo from "../assets/images/logo.png"
 const Layout = () => {
   const { getCartItemsCount } = useCart();
   const count = getCartItemsCount();
@@ -35,7 +35,7 @@ const Layout = () => {
             {/* Logo */}
             <Link to="/" className="flex items-center">
               <img
-                src="/src/assets/images/logo.png"       
+                src={logo}      
                 alt="مؤسسة البيان"
                 className="h-13 w-auto rounded-2xl" 
               />
