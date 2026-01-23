@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase/firebase";
-import OfferCard from "../components/OfferCard";
+import OfferCard from "../components/offerCard";
 import RamadanDecor from "../components/RamadanDecor";
 
 const OffersPage = () => {
